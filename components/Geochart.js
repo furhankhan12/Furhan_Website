@@ -1,4 +1,3 @@
-import Chart from 'react-google-charts'
 import React, {useState,useEffect} from 'react'
 import axios from 'axios'
 const states = ["Alaska",
@@ -89,21 +88,14 @@ export default function Geochart() {
             <hr className = "w-50"></hr>
             <h2>Total Positive Covid Cases (Updated Daily)</h2>
             {covid ? 
-            <Chart
-            width={'80vw'}
-            height={'100vh'}
-            chartType="GeoChart"
-            data={covid}
-            options = {{
-                backgroundColor: '#717E8E',
-                region: 'US',
-                displayMode : 'regions',
-                resolution : 'provinces',
-                colorAxis : {colors : ['#DCDCDC','red']},
-            }}
-            mapsApiKey="AIzaSyBwIZfC5nenr8wwGRcYUt8oOVC0MGSsSqk"
-            rootProps={{ 'data-testid': '1' }}
-            /> : 
+            <table className="table" style={{maxWidth: '700px'}}>
+              <thead><tr><th scope="col">State</th><th scope="col">Confirmed cases</th></tr></thead>
+              <tbody>
+                {covid.slice(1).map(([state, confirmed]) => (
+                  <tr key={state}><th scope="row">{state}</th><td>{confirmed}</td></tr>
+                ))}
+              </tbody>
+            </table> :
             <div className="spinner-border text-danger" role="status">
             <span className="sr-only">Loading...</span>
           </div>

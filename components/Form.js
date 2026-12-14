@@ -150,7 +150,7 @@ export default function Form({formID,pokeForm,newPokemon}) {
         </select>
     </label>
     <div className = "d-flex justify-content-between">
-    <Link href = "/pokedex">
+    <Link legacyBehavior href = "/pokedex">
     <button className = "button btn-lg btn-warning rounded w-25">Pokedex</button>
     </Link>
     <button className = "button btn-lg btn-success rounded w-25"onClick = {handleSubmit} type = "submit">Submit</button>

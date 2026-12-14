@@ -6,7 +6,7 @@ const Navigation = () => {
         <>
     <nav className="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar">
       <div className="container">
-        <Link href = "/">
+        <Link legacyBehavior href = "/">
         <a className="navbar-brand" >
           <strong>Furhan Khan</strong>
         </a>
@@ -20,12 +20,12 @@ const Navigation = () => {
 
           <ul className="navbar-nav mr-auto">
             <li className="nav-item">
-              <Link href = "/">
+              <Link legacyBehavior href = "/">
               <a className="nav-link" >Home</a>
               </Link>
             </li>
             <li className="nav-item">
-              <Link href = "/movies">
+              <Link legacyBehavior href = "/movies">
               <a className="nav-link">Project Demo 1</a>
               </Link>
             </li>
@@ -33,12 +33,12 @@ const Navigation = () => {
               <a className="nav-link" href="https://hooshome.herokuapp.com/">Project Demo 2</a>
             </li>
             <li className="nav-item">
-              <Link href = "/other">
+              <Link legacyBehavior href = "/other">
               <a className="nav-link">Other Projects</a>
               </Link>
             </li>
             <li className="nav-item">
-              <Link href = "/pokedex">
+              <Link legacyBehavior href = "/pokedex">
               <a className="nav-link">Pokedex</a>
               </Link>
             </li>
@@ -46,14 +46,14 @@ const Navigation = () => {
 
           <ul className="navbar-nav nav-flex-icons">
             <li className="nav-item">
-              <Link href = "https://www.linkedin.com/in/furhan-khan12/">
+              <Link legacyBehavior href = "https://www.linkedin.com/in/furhan-khan12/">
               <a className="nav-link">
                 <i className="fab fa-linkedin"></i>
               </a>
               </Link>
             </li>
             <li className="nav-item">
-              <Link href="https://github.com/furhankhan12">
+              <Link legacyBehavior href="https://github.com/furhankhan12">
               <a className="nav-link border border-light rounded">
                 <i className="fab fa-github mr-2"></i> Furhan's GitHub
               </a>

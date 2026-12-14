@@ -1,28 +1,23 @@
 import React,{useEffect,useState} from 'react'
 import axios from 'axios'
 const Weather = () => {
-    const api = {
-        key : `&appid=f4f9383eef9528bc3c297b858a4a07b0`,
-        url : `https://api.openweathermap.org/data/2.5/weather?q=`,
-    }
     const [city,setCity] = useState('New York')
     const[weather,setWeather] = useState(null)
+    const [weatherError, setWeatherError] = useState(false)
     useEffect(() => {
         apiCall(city)
     }, [])
 
     async function apiCall(cityName){
         setCity(cityName)
-        const loc = `${api.url}${cityName}&units=imperial${api.key}`
-        await axios.get(loc)
-        .then(resp => {
-          const result = resp.data
-          const forecast = [result.name,result.main.temp,result.weather[0].icon,
-          result.weather[0].main,result.main.humidity,result.wind.speed]
-        setWeather(forecast)
-    }).catch(error => {
+        setWeatherError(false)
+        try {
+            const { data: result } = await axios.get('/api/weather', { params: { city: cityName } })
+            setWeather([result.name, result.temp, result.icon, result.condition, result.humidity, result.wind])
+        } catch {
             setWeather(null)
-            console.log(error)});
+            setWeatherError(true)
+        }
     };
 
     const handleChange = (e) => {
@@ -80,7 +75,9 @@ const Weather = () => {
 
 
 </div>
-) :   (
+) : weatherError ? (
+<p role="status" className="text-center">Weather is unavailable right now. Try another city or try again later.</p>
+) : (
 <div className = "weatherSpinner d-flex justify-content-center align-items-center" >       
 <div className="spinner-border text-primary" role="status">
  <span className="visually-hidden"></span>
