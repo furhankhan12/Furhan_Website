@@ -19,7 +19,7 @@ const Index = ({mon}) => {
     return (
     <div className = "min-vh-100">
     <div className = {styles.buttonContainer}>
-    <Link href = "/pokedex">
+    <Link legacyBehavior href = "/pokedex">
     <button className = "button btn-lg btn-info rounded">Pokedex</button>
     </Link>
     </div>
@@ -36,7 +36,7 @@ const Index = ({mon}) => {
           <p>Abilities: {mon.abilities}</p>
           <p>Weaknesses: {mon.weaknesses}</p>
           <button className = "button btn-lg btn-danger rounded" onClick = {deletePokemon} >Delete</button>
-          <Link href = {`/pokedex/${mon._id}/edit`}>
+          <Link legacyBehavior href = {`/pokedex/${mon._id}/edit`}>
           <button className = "button btn-lg btn-dark rounded">Edit</button>
           </Link>
           </div>

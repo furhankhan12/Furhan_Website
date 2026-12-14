@@ -1,4 +1,4 @@
-import { NextApiResponse } from 'next';
+import { NextApiRequest, NextApiResponse } from 'next';
 import { getTopTracks } from '../../lib/spotify';
 
 interface ISpotifyURL {
@@ -21,16 +21,34 @@ interface ITrack  {
   album: ISpotifyAlbum
 }
 
-export default async (_: any, res : NextApiResponse) => {
-  const response = await getTopTracks();
-  const { items } = await response.json();
+export default async function myTopTracks(req: NextApiRequest, res: NextApiResponse) {
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+  const { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN } = process.env;
+  if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN) {
+    return res.status(503).json({ error: 'Spotify is not configured' });
+  }
 
-  const tracks = items.slice(0, 10).map((track: ITrack) => ({
-    artist: track.artists.map((_artist) => _artist.name).join(', '),
-    songUrl: track.external_urls.spotify,
-    title: track.name,
-    art: track.album.images[1].url,
-    album: track.album.name
-  }));
-  return res.status(200).json({ tracks });
-};
+  try {
+    const response = await getTopTracks();
+    if (!response.ok) {
+      return res.status(502).json({ error: 'Spotify is unavailable' });
+    }
+    const { items } = await response.json();
+    if (!Array.isArray(items)) {
+      return res.status(502).json({ error: 'Spotify is unavailable' });
+    }
+    const tracks = items.slice(0, 10).map((track: ITrack) => ({
+      artist: track.artists.map((artist) => artist.name).join(', '),
+      songUrl: track.external_urls.spotify,
+      title: track.name,
+      art: track.album.images[1]?.url ?? track.album.images[0]?.url,
+      album: track.album.name
+    }));
+    return res.status(200).json({ tracks });
+  } catch {
+    return res.status(502).json({ error: 'Spotify is unavailable' });
+  }
+}

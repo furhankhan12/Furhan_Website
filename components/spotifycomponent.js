@@ -6,7 +6,8 @@ const spotify = () => {
     const {observe,inView} = useInView({
         onEnter: ({unobserve}) => unobserve()
     })
-    const {data,error} = useSWR('/api/mytoptracks',fetcher)
+    const {data,error} = useSWR('/api/mytoptracks', fetcher, { shouldRetryOnError: false })
+    const tracks = Array.isArray(data?.tracks) ? data.tracks : []
 
     return(
     <section className = "container">
@@ -15,7 +16,7 @@ const spotify = () => {
     { inView &&
     <div className = "trackcontainer">
 
-    { (!!data || error) ?    data.tracks.map((track,idx) =>
+    { tracks.length ? tracks.map((track,idx) =>
         <div className="track lazyLoadUp" key = {idx}>
             <img className="track-img-top h-50" src={track.art} alt="Card image cap"></img>
             <div className = "trackbody text-center mt-1 w-100 pl-2 pr-2">
@@ -34,12 +35,14 @@ const spotify = () => {
                 <a className = "spoticon" href={track.songUrl} ><i className="fab fa-spotify"></i></a>
             </div>
         </div>
-    ):
+    ) : error || data ? (
+        <p role="status" className="text-center">Recent Spotify tracks are unavailable right now.</p>
+    ) : (
         <div className = "container text-center" >       
             <div className="spinner-border text-success" role="status">
-        <   span className="visually-hidden"></span>
-        </div></div> 
-    }
+        <span className="visually-hidden"></span>
+        </div></div>
+    )}
     </div>
     }
     <br></br>
