@@ -1,21 +1,17 @@
+import { useEffect, useState } from 'react'
 
-import React,{useState,useEffect} from 'react'
-const Clock = () => {
-    let days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
-    const [date,setDate] = useState(new Date())
-    useEffect(() => {
-        var time = setInterval(() => tick(),1000)
-        return () => {
-            clearInterval(time)
+const formatClock = (date) =>
+  new Intl.DateTimeFormat(undefined, {
+    weekday: 'long', hour: 'numeric', minute: 'numeric', second: 'numeric',
+  }).format(date)
 
-        }
-    })
-    function tick(){
-        setDate(new Date())
-    }
-    return(
-        <strong id="clock" className = "clockStyle"> { days[date.getDay()] + " " +  date.toLocaleTimeString()}</strong>
-    )
+export default function Clock() {
+  const [time, setTime] = useState('')
+  useEffect(() => {
+    const tick = () => setTime(formatClock(new Date()))
+    tick()
+    const interval = setInterval(tick, 1000)
+    return () => clearInterval(interval)
+  }, [])
+  return <strong id="clock" className="clockStyle">{time || '\u00a0'}</strong>
 }
-
-export default Clock
