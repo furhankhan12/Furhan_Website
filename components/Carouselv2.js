@@ -32,7 +32,7 @@ const Carouselv2 = () => {
             <div className ="text-center" style={{ position: 'relative', zIndex: 1 }}>
                 <h1 className ="mb-1">
                     <Typed
-                    strings={["Furhan Khan"]}
+                    strings={["Furhan Shah Khan"]}
                     typeSpeed={45}
                     className = "mainTitleText"
                 />
