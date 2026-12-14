@@ -7,8 +7,10 @@ import CardSection from '../components/CardSection'
 import Skills from '../components/Skills'
 import Projects from '../components/Projects'
 import Spotify from '../components/spotifycomponent'
-import FrequencyMap from '../components/FrequencyMap'
-import NoSSR from '../components/NoSSR'
+import dynamic from 'next/dynamic'
+
+// The audio visualizer loads browser-only libraries at import time.
+const FrequencyMap = dynamic(() => import('../components/FrequencyMap'), { ssr: false })
 
 export default function Home(){
 
@@ -23,9 +25,7 @@ export default function Home(){
         <div className="container">
             <Weather></Weather>
             <Spotify></Spotify>
-            <NoSSR>
-              <FrequencyMap/>
-            </NoSSR>
+            <FrequencyMap />
             <CardSection></CardSection> 
             <Map></Map>   
             <Skills></Skills>
