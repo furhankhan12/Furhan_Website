@@ -29,10 +29,10 @@ const Carouselv2 = () => {
     }}
     return (
         <div className = "carousel nextGen d-flex justify-content-center align-items-center">
-            <div className ="text-center">
+            <div className ="text-center" style={{ position: 'relative', zIndex: 1 }}>
                 <h1 className ="mb-1">
                     <Typed
-                    strings={["Furhan Khan"]}
+                    strings={["Furhan Shah Khan"]}
                     typeSpeed={45}
                     className = "mainTitleText"
                 />
@@ -44,12 +44,13 @@ const Carouselv2 = () => {
                     <strong>A Software Engineer Based Out of Northern Virginia</strong>
                 </p>
 
-                <a href="/Furhan_Khan_Resume.pdf" className ="addCursor btn btn-outline-white btn-lg"> Download My Resume
+                <a href="/Furhan_Khan_Resume.pdf" download className ="addCursor btn btn-outline-white btn-lg"> Download My Resume
                     <i className ="fas fa-download ml-2"></i>
                 </a>
             </div>
-            <Particles params={particleParams} className = 'particle-style h-100'>
-            </Particles>
+            <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+                <Particles params={particleParams} className="particle-style h-100" />
+            </div>
         </div>
     )
 }
