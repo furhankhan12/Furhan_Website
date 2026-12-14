@@ -23,10 +23,10 @@ const Index = ({pokemon}) => {
           <p>Gender: {mon.gender}</p>
           <p>Abilities: {mon.abilities}</p>
           <p>Weaknesses: {mon.weaknesses}</p>
-          <Link href = {`/pokedex/${mon._id}`}>
+          <Link legacyBehavior href = {`/pokedex/${mon._id}`}>
           <button className = "button btn-lg btn-primary rounded" onClick = {()=>router.push(`/pokedex/${mon._id}`)} >View</button>
           </Link>
-          <Link href = {`/pokedex/${mon._id}/edit`}>
+          <Link legacyBehavior href = {`/pokedex/${mon._id}/edit`}>
           <button className = "button btn-lg btn-dark rounded">Edit</button>
           </Link>
           </div>
